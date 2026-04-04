@@ -1,0 +1,282 @@
+# 01 Basic SELECT & WHERE
+----------------------------
+mysql> select * from student;
++----+--------+--------+-------+-------+
+| id | name   | city   | marks | grade |
++----+--------+--------+-------+-------+
+|  1 | rahul  | delhi  |    72 | B     |
+|  2 | priya  | mumbai |    91 | A     |
+|  3 | arjun  | delhi  |    38 | F     |
+|  4 | sneha  | pune   |    85 | A     |
+|  5 | vikram | mumbai |    55 | C     |
+|  6 | ankit  | delhi  |    94 | A     |
+|  7 | rohan  | pune   |    43 | F     |
++----+--------+--------+-------+-------+
+7 rows in set (0.00 sec)
+
+mysql> select name,marks from student;
++--------+-------+
+| name   | marks |
++--------+-------+
+| rahul  |    72 |
+| priya  |    91 |
+| arjun  |    38 |
+| sneha  |    85 |
+| vikram |    55 |
+| ankit  |    94 |
+| rohan  |    43 |
++--------+-------+
+7 rows in set (0.00 sec)
+
+mysql> select * from student where city="delhi";
++----+-------+-------+-------+-------+
+| id | name  | city  | marks | grade |
++----+-------+-------+-------+-------+
+|  1 | rahul | delhi |    72 | B     |
+|  3 | arjun | delhi |    38 | F     |
+|  6 | ankit | delhi |    94 | A     |
++----+-------+-------+-------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select * from student where marks>80;
++----+-------+--------+-------+-------+
+| id | name  | city   | marks | grade |
++----+-------+--------+-------+-------+
+|  2 | priya | mumbai |    91 | A     |
+|  4 | sneha | pune   |    85 | A     |
+|  6 | ankit | delhi  |    94 | A     |
++----+-------+--------+-------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select * from student where grade="F";
++----+-------+-------+-------+-------+
+| id | name  | city  | marks | grade |
++----+-------+-------+-------+-------+
+|  3 | arjun | delhi |    38 | F     |
+|  7 | rohan | pune  |    43 | F     |
++----+-------+-------+-------+-------+
+-----------------------------------------------------------------
+# 02 Order by & limit;
+
+mysql> select * from student order by marks desc;
++----+--------+--------+-------+-------+
+| id | name   | city   | marks | grade |
++----+--------+--------+-------+-------+
+|  6 | ankit  | delhi  |    94 | A     |
+|  2 | priya  | mumbai |    91 | A     |
+|  4 | sneha  | pune   |    85 | A     |
+|  1 | rahul  | delhi  |    72 | B     |
+|  5 | vikram | mumbai |    55 | C     |
+|  7 | rohan  | pune   |    43 | F     |
+|  3 | arjun  | delhi  |    38 | F     |
++----+--------+--------+-------+-------+
+
+mysql> select * from student order by marks desc limit 3;
++----+-------+--------+-------+-------+
+| id | name  | city   | marks | grade |
++----+-------+--------+-------+-------+
+|  6 | ankit | delhi  |    94 | A     |
+|  2 | priya | mumbai |    91 | A     |
+|  4 | sneha | pune   |    85 | A     |
++----+-------+--------+-------+-------+
+
+mysql> select * from student order by name;
++----+--------+--------+-------+-------+
+| id | name   | city   | marks | grade |
++----+--------+--------+-------+-------+
+|  6 | ankit  | delhi  |    94 | A     |
+|  3 | arjun  | delhi  |    38 | F     |
+|  2 | priya  | mumbai |    91 | A     |
+|  1 | rahul  | delhi  |    72 | B     |
+|  7 | rohan  | pune   |    43 | F     |
+|  4 | sneha  | pune   |    85 | A     |
+|  5 | vikram | mumbai |    55 | C     |
++----+--------+--------+-------+-------+
+
+mysql> select * from student order by marks  limit 2;
++----+-------+-------+-------+-------+
+| id | name  | city  | marks | grade |
++----+-------+-------+-------+-------+
+|  3 | arjun | delhi |    38 | F     |
+|  7 | rohan | pune  |    43 | F     |
++----+-------+-------+-------+-------+
+
+mysql> select * from student where city="delhi" order by marks desc limit 1;
++----+-------+-------+-------+-------+
+| id | name  | city  | marks | grade |
++----+-------+-------+-------+-------+
+|  6 | ankit | delhi |    94 | A     |
++----+-------+-------+-------+-------+
+--------------------------------------------------------------------------------
+# 03 Aggregate Function;
+
+mysql> select count(*) from student;
++----------+
+| count(*) |
++----------+
+|        7 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> select avg(marks) from student ;
++------------+
+| avg(marks) |
++------------+
+|    68.2857 |
++------------+
+1 row in set (0.01 sec)
+
+mysql> select max(marks),min(marks) from student ;
++------------+------------+
+| max(marks) | min(marks) |
++------------+------------+
+|         94 |         38 |
++------------+------------+
+1 row in set (0.01 sec)
+
+mysql> select count(*) from student where city="delhi";
++----------+
+| count(*) |
++----------+
+|        3 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select avg(marks) from student where grade="A" ;
++------------+
+| avg(marks) |
++------------+
+|    90.0000 |
++------------+
+============================================================================
+# 04 Group by _ count per city;
+
+mysql> select city,count(city) from student group by city;
++--------+-------------+
+| city   | count(city) |
++--------+-------------+
+| delhi  |           3 |
+| mumbai |           2 |
+| pune   |           2 |
++--------+-------------+
+mysql> select avg(marks) from student group by grade;
++------------+
+| avg(marks) |
++------------+
+|    72.0000 |
+|    90.0000 |
+|    40.5000 |
+|    55.0000 |
++------------+
+
+mysql> select max(marks) from student group by  city;
++------------+
+| max(marks) |
++------------+
+|         94 |
+|         91 |
+|         85 |
+
+mysql> select city, max(marks) from student group by  city;
++--------+------------+
+| city   | max(marks) |
++--------+------------+
+| delhi  |         94 |
+| mumbai |         91 |
+| pune   |         85 |
++--------+------------+
+
+mysql> select city, count(name)>2 from student group by city;
++--------+---------------+
+| city   | count(name)>2 |
++--------+---------------+
+| delhi  |             1 |
+| mumbai |             0 |
+| pune   |             0 |
++--------+---------------+
+
+----------------------------------------------------------------------
+
+# 05 Insert , Update and delete ;
+insert into student values(8,"karan","bangalore",78,"B")' at line 1
+mysql> insert into student values(8,"karan","bangalore",78,"B");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> update student set marks=65,grade="C" where name="arjun";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from student;
++----+--------+-----------+-------+-------+
+| id | name   | city      | marks | grade |
++----+--------+-----------+-------+-------+
+|  1 | rahul  | delhi     |    72 | B     |
+|  2 | priya  | mumbai    |    91 | A     |
+|  3 | arjun  | delhi     |    65 | C     |
+|  4 | sneha  | pune      |    85 | A     |
+|  5 | vikram | mumbai    |    55 | C     |
+|  6 | ankit  | delhi     |    94 | A     |
+|  7 | rohan  | pune      |    43 | F     |
+|  8 | karan  | bangalore |    78 | B     |
++----+--------+-----------+-------+-------+
+8 rows in set (0.00 sec)
+
+mysql> delete from student where grade="F";
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from student;
++----+--------+-----------+-------+-------+
+| id | name   | city      | marks | grade |
++----+--------+-----------+-------+-------+
+|  1 | rahul  | delhi     |    72 | B     |
+|  2 | priya  | mumbai    |    91 | A     |
+|  3 | arjun  | delhi     |    65 | C     |
+|  4 | sneha  | pune      |    85 | A     |
+|  5 | vikram | mumbai    |    55 | C     |
+|  6 | ankit  | delhi     |    94 | A     |
+|  8 | karan  | bangalore |    78 | B     |
++----+--------+-----------+-------+-------+
+7 rows in set (0.00 sec)
+
+mysql> delete from student where id=8;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from student;
++----+--------+--------+-------+-------+
+| id | name   | city   | marks | grade |
++----+--------+--------+-------+-------+
+|  1 | rahul  | delhi  |    72 | B     |
+|  2 | priya  | mumbai |    91 | A     |
+|  3 | arjun  | delhi  |    65 | C     |
+|  4 | sneha  | pune   |    85 | A     |
+|  5 | vikram | mumbai |    55 | C     |
+|  6 | ankit  | delhi  |    94 | A     |
++----+--------+--------+-------+-------+
+6 rows in set (0.00 sec)
+
+mysql> insert into student values(7,"ajay","dewas",81,"B");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from student;
++----+--------+--------+-------+-------+
+| id | name   | city   | marks | grade |
++----+--------+--------+-------+-------+
+|  1 | rahul  | delhi  |    72 | B     |
+|  2 | priya  | mumbai |    91 | A     |
+|  3 | arjun  | delhi  |    65 | C     |
+|  4 | sneha  | pune   |    85 | A     |
+|  5 | vikram | mumbai |    55 | C     |
+|  6 | ankit  | delhi  |    94 | A     |
+|  7 | ajay   | dewas  |    81 | B     |
++----+--------+--------+-------+-------+
+7 rows in set (0.00 sec)
+
+mysql>
+
+
+
+
+
+
+
+
